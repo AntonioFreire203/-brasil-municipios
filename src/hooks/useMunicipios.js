@@ -21,11 +21,17 @@ export function useMunicipios() {
           )
         }
       } else {
+        // A API do IBGE ignora o parâmetro ?nome= — busca tudo e filtra no cliente
         const res = await fetch(
-          `https://servicodados.ibge.gov.br/api/v1/localidades/municipios?nome=${encodeURIComponent(nome.trim())}`
+          'https://servicodados.ibge.gov.br/api/v1/localidades/municipios'
         )
         if (!res.ok) throw new Error()
         data = await res.json()
+        if (nome.trim()) {
+          data = data.filter((m) =>
+            m.nome.toLowerCase().includes(nome.trim().toLowerCase())
+          )
+        }
       }
 
       if (regiao) {
